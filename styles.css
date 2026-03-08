@@ -3,13 +3,14 @@
    ============================================ */
 :root {
   --vihrea:         #58944d;
-  --tumma-vihrea:   linear-gradient(135deg, #065f46, #255c06);
+  --tumma-vihrea:   linear-gradient(135deg, rgb(20, 112, 20), #255c06);
   --tausta:         linear-gradient(135deg, #58944d 0%, #3d6b35 100%);
   --valkoinen:      #ffffff;
   --teksti:         #111827;
   --teksti-harmaa:  #6b7280;
   --lasi:           rgba(255, 255, 255, 0.85);
   --lasi-reuna:     rgba(255, 255, 255, 0.3);
+  --alamenu: linear-gradient(to bottom, #0ee9a7, #065f46);
 }
 
 /* ============================================
@@ -192,17 +193,76 @@ h1, h2 {
   background: var(--tumma-vihrea); color: var(--valkoinen); 
 }
 
+.kalenteri-paivat span.tanaan {
+  background: var(--vihrea);
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(6, 95, 70, 0.4);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
 
 /* ============================================
    Tämä on etusivulla oleva "Lisää tehtävä" -nappi
     (ehkä tulee lisätoimintoja)
-   ============================================ */
+  
 .lisaa-tehtava-nappi {
   width: 100%; padding: 12px;
   background: var(--tumma-vihrea);
   color: white; border: none;
   border-radius: 10px; margin-top: 20px;
   cursor: pointer; font-weight: bold;
+}
+
+ ============================================ */
+.lisaa-tehtava-ryhma {
+  display: flex;
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 200px;
+  height: 40px;
+}
+
+.lisaa-tehtava-nappi {
+  flex: 1;
+  padding: 14px;
+  background: var(--alamenu);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.lisaa-tehtava-nappi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255,255,255,0.15), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lisaa-tehtava-nappi:hover::after { opacity: 1; }
+
+.lisaa-tehtava-nappi:active { transform: scale(0.97); }
+
+.lisaa-tehtava-nappi.keski {
+  font-size: 1.5rem;
+  border-left:  1px solid rgba(255,255,255,0.2);
+  border-right: 1px solid rgba(255,255,255,0.2);
 }
 
 /* ============================================
@@ -271,7 +331,7 @@ h1, h2 {
 
 .ilmoitus {
   position: fixed;
-  bottom: 20px; left: 50%;
+  bottom: 100px; left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: #f0fdf4;
   color: var(--tumma-vihrea);

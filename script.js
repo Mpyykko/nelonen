@@ -23,10 +23,10 @@ if (kalenteriPaivat) {
   let valittuPaiva = null;
 
   function piirraKalenteri() {
-    const tanaan      = new Date();
+    const tanaan           = new Date();
     const ensimmainenPaiva = new Date(vuosi, kuukausi, 1).getDay();
     const paiviaYhteensa   = new Date(vuosi, kuukausi + 1, 0).getDate();
-    const siirtyma = (ensimmainenPaiva + 6) % 7;
+    const siirtyma         = (ensimmainenPaiva + 6) % 7;
 
     kalenteriOtsikko.textContent = new Date(vuosi, kuukausi).toLocaleDateString('fi-FI', {
       month: 'long', year: 'numeric'
@@ -75,12 +75,18 @@ if (kalenteriPaivat) {
   piirraKalenteri();
 }
 
+
 const lisaaTehtavaNappi = document.getElementById('lisaaTehtavaNappi');
+const nappiVasen        = document.getElementById('nappiVasen');
+const nappiOikea        = document.getElementById('nappiOikea');
 const ilmoitus          = document.getElementById('ilmoitus');
 
-if (lisaaTehtavaNappi) {
-  lisaaTehtavaNappi.addEventListener('click', () => {
-    ilmoitus.classList.add('nakyvissa');
-    setTimeout(() => ilmoitus.classList.remove('nakyvissa'), 2500);
-  });
+function naytaIlmoitus(teksti) {
+  ilmoitus.textContent = teksti;
+  ilmoitus.classList.add('nakyvissa');
+  setTimeout(() => ilmoitus.classList.remove('nakyvissa'), 2500);
 }
+
+if (nappiVasen)        nappiVasen.addEventListener('click',        () => naytaIlmoitus('⚙️ Asetukset'));
+if (lisaaTehtavaNappi) lisaaTehtavaNappi.addEventListener('click', () => naytaIlmoitus('Lisää tehtävä'));
+if (nappiOikea)        nappiOikea.addEventListener('click',        () => naytaIlmoitus('ℹ️ Info'));

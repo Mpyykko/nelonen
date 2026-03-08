@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tehtävät</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Fontti haettu googlefonteilta -->
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Original+Surfer&family=Playwrite+NZ+Basic:wght@100..400&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Story+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="sivupohja">
+  <header>
+    <nav>
+      <!-- kommentti -->
+      <button class="hampurilainen" id="hampurilainen" aria-label="Valikko">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+       <div class="logo">
+          <a href="index.html">
+              <img src="images/logo2.png" alt="Logo" class="logo">
+          </a>
+      </div>
+
+
+      <ul id="navigaatioValikko">
+        <li><a href="index.html">Koti</a></li>
+        <li><a href="tehtavat.html">Tehtävät</a></li>
+        <li><a href="ohjeet.html">Ohjeet</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Tehtävät</h2>
+
+      <div class="tehtava-sarake">
+        <h3 class="tehtava-otsikko">Avoimet tehtävät</h3>
+        <ul class="tehtava-lista">
+          <li>
+            <span class="tehtava-nimi">Oppimistehtävä 4</span>
+            <span class="tehtava-pvm">28.2.2026</span>
+            <div class="tehtava-napit">
+              <button class="tehtava-nappi valmis" title="Merkitse suoritetuksi">✓</button>
+              <button class="tehtava-nappi poista" title="Poista tehtävä">✕</button>
+            </div>
+          </li>
+          <li>
+            <span class="tehtava-nimi">Oppimistehtävä 5</span>
+            <span class="tehtava-pvm">3.3.2026</span>
+            <div class="tehtava-napit">
+              <button class="tehtava-nappi valmis" title="Merkitse suoritetuksi">✓</button>
+              <button class="tehtava-nappi poista" title="Poista tehtävä">✕</button>
+            </div>
+          </li>
+          <li>
+            <span class="tehtava-nimi">Oppimistehtävä 6</span>
+            <span class="tehtava-pvm">3.4.2026</span>
+            <div class="tehtava-napit">
+              <button class="tehtava-nappi valmis" title="Merkitse suoritetuksi">✓</button>
+              <button class="tehtava-nappi poista" title="Poista tehtävä">✕</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tehtava-sarake">
+        <h3 class="tehtava-otsikko">Suoritetut tehtävät</h3>
+        <ul class="tehtava-lista">
+          <li>
+            <span class="tehtava-nimi">Oppimistehtävä 3</span>
+            <span class="tehtava-pvm">28.2.2026</span>
+          </li>
+          <li>
+            <span class="tehtava-nimi">Oppimistehtävä 2</span>
+            <span class="tehtava-pvm">28.1.2026</span>
+          </li>
+          <li>
+            <span class="tehtava-nimi">Oppimistehtävä 1</span>
+            <span class="tehtava-pvm">15.1.2026</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+     <footer><p>© 2026 Mikko Pyykkönen</p></footer>
+  </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
